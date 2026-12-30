@@ -1,0 +1,6 @@
+# EndpointManifestLint 0.1.0
+Offline syntax and exact duplicate check of entered synthetic endpoint manifest, one uppercase HTTP method and literal ASCII absolute path per line. CONNECT authority form unsupported. Supports unreserved characters, slash, root and trailing slash; rejects query, fragment, authority, percent escapes, parametrized, dot and repeated slash segments. Exact case-sensitive path comparison; method counts, row numbers only, no path echo. No framework normalization, security assessment, HTTP calls or availability tests.
+Build CMake -S . -B build then cmake --build build. Native Win32 Desktop multiline GUI and Linux CLI. Bash example: EndpointManifestLint $'GET /health\nGET /health'. --self-test: 13 always-active Release checks. MIT C++17; actual Windows GUI runtime unverified.
+
+# Русский
+Офлайн-проверка синтаксиса и точных дублей в синтетическом списке HTTP-эндпоинтов: метод в верхнем регистре и буквальный ASCII-путь на строку. Без query, fragment, authority, percent-escape, параметров и dot/repeated-slash сегментов. Сравнение пути с учётом регистра, выводит только номера строк и частоты методов, не пути. Не выполняет HTTP-запросы и не оценивает безопасность, доступность или нормализацию фреймворка. CMake, Windows Desktop, Linux CLI, 13 проверок в Release, MIT. GUI Windows не запускался.

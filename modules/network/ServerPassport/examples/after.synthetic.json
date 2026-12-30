@@ -1,0 +1,4 @@
+{"schema":2,"private":true,"captured":"2026-01-01T00:01:00Z","endpoints":[
+["web","https","example.com","443","observed","1.1.1.1","1.1.1.1","verified","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","2027-01-02T00:00:00Z","503","not_applicable",""],
+["node","ssh","example.net","22","observed","1.1.1.1","1.1.1.1","not_applicable","","","","observed","ssh-ed25519:SHA256:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBA"]
+]}

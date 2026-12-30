@@ -1,0 +1,12 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="folderrecipes-local"
+version="0.1.0"
+description="Preview-only local folder organization recipes"
+requires-python=">=3.10"
+dependencies=[]
+license={text="MIT"}
+[project.scripts]
+folderrecipes="folderrecipes.__main__:main"

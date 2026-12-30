@@ -1,0 +1,12 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="docdiff-local"
+version="0.1.0"
+description="Local redacted text comparison"
+requires-python=">=3.10"
+dependencies=[]
+license={text="MIT"}
+[project.scripts]
+docdiff="docdiff.__main__:main"

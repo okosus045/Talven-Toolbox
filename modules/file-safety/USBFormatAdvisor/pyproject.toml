@@ -1,0 +1,12 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="usbformatadvisor-local"
+version="0.1.0"
+description="Read-only USB copy and filesystem constraint estimate"
+requires-python=">=3.10"
+dependencies=[]
+license={text="MIT"}
+[project.scripts]
+usbformatadvisor="usbformatadvisor.__main__:main"

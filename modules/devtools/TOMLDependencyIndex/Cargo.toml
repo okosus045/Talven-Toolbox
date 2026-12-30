@@ -1,0 +1,29 @@
+[package]
+name = "tomldependencyindex"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+[features]
+default=["gui"]
+gui=["dep:eframe","dep:rfd"]
+[dependencies]
+clap={version="4",features=["derive"]}
+serde={version="1",features=["derive"]}
+serde_json="1"
+toml="0.8"
+semver="1"
+eframe={version="0.31",optional=true,default-features=false,features=["glow","x11","default_fonts"]}
+rfd={version="0.15",optional=true}
+[dev-dependencies]
+tempfile="3"
+
+[lib]
+path="lib.rs"
+
+[[bin]]
+name="tomldependencyindex"
+path="main.rs"
+
+[[test]]
+name="integration_core"
+path="integration_core.rs"

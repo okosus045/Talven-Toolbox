@@ -1,0 +1,2 @@
+# Explicit local image-processing dependency. The tool never installs dependencies at runtime.
+Pillow>=11.3,<14

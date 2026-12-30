@@ -1,0 +1,6 @@
+/toolbox
+/toolbox.exe
+/.toolbox-build/
+/build/
+/.cache/
+__pycache__/

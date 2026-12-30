@@ -1,0 +1,3 @@
+# Optional offline schema validation. JSON parsing/formatting do not require these packages.
+jsonschema>=4.18,<5
+referencing>=0.28

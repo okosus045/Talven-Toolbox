@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photocontactsheet-local"
+version = "0.1.0"
+description = "Local printable photo contact sheets with adjustable layout and explicit page export."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10.4,<14"]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+photocontactsheet = "photocontactsheet:main"
+
+[project.gui-scripts]
+photocontactsheet-gui = "photocontactsheet_gui:launch"
+
+[tool.setuptools]
+py-modules = ["photocontactsheet", "photocontactsheet_gui"]

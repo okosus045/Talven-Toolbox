@@ -1,0 +1,13 @@
+[package]
+name = "contrastlens"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+description = "Opaque sRGB contrast and palette analysis"
+[features]
+default=["gui"]
+gui=["dep:eframe"]
+[dependencies]
+clap={version="4.5",features=["derive"]}
+serde_json="1"
+eframe={version="0.31.1",optional=true,default-features=false,features=["glow","x11","default_fonts"]}

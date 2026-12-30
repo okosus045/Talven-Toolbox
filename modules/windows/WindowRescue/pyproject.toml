@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windowrescue-local"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Read-only Windows window placement preview"
+readme = "README.md"
+license = {text = "MIT"}
+
+[project.scripts]
+windowrescue = "windowrescue.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["windowrescue*"]

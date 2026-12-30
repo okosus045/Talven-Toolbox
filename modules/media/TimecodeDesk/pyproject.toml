@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timecodedesk-local"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Exact rational frame and SMPTE timecode arithmetic"
+readme = "README.md"
+license = {text = "MIT"}
+
+[project.scripts]
+timecodedesk = "timecodedesk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["timecodedesk*"]

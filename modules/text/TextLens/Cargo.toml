@@ -1,0 +1,18 @@
+[package]
+name = "textlens"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+[features]
+default = ["gui"]
+gui = ["dep:eframe","dep:rfd"]
+[dependencies]
+serde_json = "1"
+clap = {version="4",features=["derive"]}
+eframe = {version="0.31",optional=true,default-features=false,features=["glow","default_fonts","x11"]}
+rfd = {version="0.15",optional=true}
+unicode-normalization="0.1"
+unicode-general-category="1"
+unicode-script="0.5"
+unicode_names2="2"
+encoding_rs="0.8"

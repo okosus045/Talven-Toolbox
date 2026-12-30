@@ -1,0 +1,16 @@
+[package]
+name="audiolevel"
+version="0.2.0"
+edition="2021"
+license="MIT"
+description="Streaming local integer PCM WAV level statistics"
+[features]
+default=["gui"]
+gui=["dep:eframe","dep:rfd"]
+[dependencies]
+clap={version="4.5",features=["derive"]}
+serde_json="1"
+eframe={version="0.31.1",optional=true,default-features=false,features=["glow","x11","default_fonts"]}
+rfd={version="0.15",optional=true,default-features=false,features=["xdg-portal","async-std"]}
+[target.'cfg(unix)'.dependencies]
+libc="0.2"

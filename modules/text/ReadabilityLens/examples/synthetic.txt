@@ -1,0 +1,5 @@
+A fictional harbor opens at dawn. The small green boat waits near the pier. The small green boat moves at noon.
+
+This is a deliberately longer synthetic sentence that repeats some simple words so that the local analysis can show a highlighted region without relying on any real person's text or an external data source.
+
+Последний луч солнца исчезает. Тихий зелёный лес ждёт рассвета. Тихий зелёный лес темнеет.

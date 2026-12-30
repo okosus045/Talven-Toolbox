@@ -1,0 +1,28 @@
+[package]
+name = "jsonstringlengthprofile"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+[features]
+default = []
+gui = ["dep:eframe"]
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = {version="1",features=["arbitrary_precision"]}
+eframe = { version = "0.31", default-features = false, features = ["glow","x11","default_fonts"], optional = true }
+[dev-dependencies]
+tempfile = "3"
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[lib]
+path="lib.rs"
+
+[[bin]]
+name="jsonstringlengthprofile"
+path="main.rs"
+
+[[test]]
+name="integration_cli"
+path="integration_cli.rs"

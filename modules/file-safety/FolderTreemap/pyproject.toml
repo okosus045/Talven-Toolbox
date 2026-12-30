@@ -1,0 +1,12 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="foldertreemap-local"
+version="0.1.0"
+description="Local static metadata-only folder treemap"
+requires-python=">=3.10"
+dependencies=[]
+license={text="MIT"}
+[project.scripts]
+foldertreemap="foldertreemap.__main__:main"

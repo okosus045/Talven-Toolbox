@@ -1,0 +1,1 @@
+{"schema":2,"identifiers":true,"backend":"linux-netlink","status":"complete","captured":"2026-01-01T00:00:00Z","coverage":"IPv4,IPv6","routes":[["4","0","0.0.0.0","192.0.2.1","private-demo","100","","254","unicast",""]]}

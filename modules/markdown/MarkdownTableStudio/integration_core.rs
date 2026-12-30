@@ -1,0 +1,7 @@
+use markdowntablestudio::*;use std::{process::{Command,Stdio},io::Write};
+#[test]fn basic(){let s="| A | B |\n| --- | ---: |\n| one | 2 |";let t=parse(s).unwrap();assert_eq!(t.align,[Align::Default,Align::Right]);let f=format(&t).unwrap();assert_eq!(parse(&f).unwrap(),t);}
+#[test]fn code_and_escape(){let t=parse("| A | B |\n| :---: | :--- |\n| `a|b` | x\\|y |").unwrap();assert_eq!(t.rows[0],["`a|b`","x\\|y"]);assert_eq!(parse(&format(&t).unwrap()).unwrap(),t);}
+#[test]fn invalid(){for s in ["a|b\n---|--","a|b\n---|---\na","a|b\n---|---\n`unclosed|x","a\n::---","a|b\n---|---\n\u{001b}|x"]{assert!(parse(s).is_err(),"{s:?}")}}
+#[test]fn unicode_width(){let t=parse("| 名 | N |\n| --- | :---: |\n| 日本 | 4 |").unwrap();assert_eq!(parse(&format(&t).unwrap()).unwrap(),t);}
+#[test]fn limits(){assert!(parse(&"x".repeat(MAX_INPUT+1)).is_err())}
+#[test]fn actual_cli(){let p=std::env::temp_dir().join(format!("markdown-table-{}.md",std::process::id()));let run=||{let mut c=Command::new(env!("CARGO_BIN_EXE_markdowntablestudio")).arg("--stdin").arg("--output").arg(&p).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();c.stdin.take().unwrap().write_all(b"a|b\n---|---:\nlong|2").unwrap();c.wait_with_output().unwrap()};let a=run();assert!(a.status.success());let saved=std::fs::read(&p).unwrap();assert_eq!(saved,a.stdout);assert!(!run().status.success());assert_eq!(saved,std::fs::read(&p).unwrap());std::fs::remove_file(p).unwrap();}

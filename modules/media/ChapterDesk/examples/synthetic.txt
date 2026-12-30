@@ -1,0 +1,4 @@
+00:00 A fictional project opens
+01:15 Setting up the sample workspace
+03:05 A small geometric scene
+01:04:30 Завершение вымышленного примера

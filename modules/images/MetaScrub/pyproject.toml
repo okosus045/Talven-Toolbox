@@ -1,0 +1,14 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="metascrub-local"
+version="0.1.0"
+description="Local image metadata presence audit and fresh PNG export"
+requires-python=">=3.10"
+dependencies=[]
+license={text="MIT"}
+[project.optional-dependencies]
+image=["Pillow>=10"]
+[project.scripts]
+metascrub="metascrub.__main__:main"

@@ -1,0 +1,14 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="processmap-local"
+version="0.1.0"
+description="Read-only local process parent-child tree"
+requires-python=">=3.10"
+dependencies=[]
+license={text="MIT"}
+[project.optional-dependencies]
+process=["psutil>=6"]
+[project.scripts]
+processmap="processmap.__main__:main"

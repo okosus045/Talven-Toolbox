@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drivehealth-local"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Read-only local disk health evidence"
+readme = "README.md"
+license = {text = "MIT"}
+
+[project.scripts]
+drivehealth = "drivehealth.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["drivehealth*"]

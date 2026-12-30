@@ -1,0 +1,15 @@
+[build-system]
+requires=["setuptools>=77"]
+build-backend="setuptools.build_meta"
+[project]
+name="receiptdesk"
+version="1.0.0"
+description="Local receipt OCR suggestions and reviewed sanitized CSV"
+readme="README.md"
+license="MIT"
+requires-python=">=3.10"
+dependencies=["Pillow>=10"]
+[project.scripts]
+receiptdesk="receiptdesk:main"
+[tool.setuptools]
+py-modules=["receiptdesk","receiptdesk_gui"]

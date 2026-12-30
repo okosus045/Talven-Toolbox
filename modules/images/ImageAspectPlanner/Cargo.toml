@@ -1,0 +1,25 @@
+[package]
+name = "imageaspectplanner"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+[features]
+default = ["gui"]
+gui = ["dep:eframe","dep:rfd"]
+[dependencies]
+clap = {version="4.5",features=["derive"]}
+serde = {version="1",features=["derive"]}
+serde_json = "1"
+eframe = {version="0.31",optional=true,default-features=false,features=["glow","x11","default_fonts"]}
+rfd = {version="0.15",optional=true}
+
+[lib]
+path="lib.rs"
+
+[[bin]]
+name="imageaspectplanner"
+path="main.rs"
+
+[[test]]
+name="integration_cli"
+path="integration_cli.rs"

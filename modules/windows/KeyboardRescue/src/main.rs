@@ -1,0 +1,9 @@
+use clap::Parser;use keyboardrescue::*;use std::{path::PathBuf,io::Write};
+#[cfg(feature="gui")]mod gui;
+#[derive(Parser)]#[command(version)]struct Args{#[arg(long)]gui:bool,#[arg(long,conflicts_with_all=["file","stdin"])]text:Option<String>,#[arg(long,conflicts_with="stdin")]file:Option<PathBuf>,#[arg(long)]stdin:bool,#[arg(long,default_value="both",value_parser=["both","en-ru","ru-en"])]direction:String,#[arg(long)]suggest:bool,#[arg(long)]json:bool,#[arg(long)]output:Option<PathBuf>}
+fn run()->Res<()>{let a=Args::parse();if a.gui{#[cfg(feature="gui")]{return gui::launch()}#[cfg(not(feature="gui"))]{return Err("GUI feature not built".into())}}
+ if a.output.is_some()&&(a.direction=="both"||a.json){return Err("Output requires one direction, no JSON".into())}
+ let t=if let Some(s)=a.text{s}else if let Some(p)=a.file{read_local(&p)?}else if a.stdin{read_reader(std::io::stdin().lock())?}else{return Err("Choose --text, --file, --stdin or --gui".into())};
+ if a.direction=="both"{let r=preview(&t,a.suggest)?;if a.json{println!("{}",serde_json::to_string_pretty(&r).map_err(|e|e.to_string())?)}else{println!("EN → RU\n{}\n\nRU → EN\n{}",r.en_ru,r.ru_en);if let Some(h)=r.hint{println!("\n{}",h.message)}}}
+ else{let result=convert(&t,&a.direction)?;let hint=if a.suggest{Some(suggest(&t)?)}else{None};if let Some(p)=a.output{write_new(&p,&result)?;println!("Converted UTF-8 text saved to a new file.");if let Some(h)=hint{eprintln!("{}",h.message)}}else if a.json{println!("{}",serde_json::to_string_pretty(&serde_json::json!({"direction":a.direction,"result":result,"hint":hint})).map_err(|e|e.to_string())?)}else{std::io::stdout().lock().write_all(result.as_bytes()).map_err(|e|e.to_string())?;if let Some(h)=hint{eprintln!("{}",h.message)}}}Ok(())}
+fn main(){if let Err(e)=run(){eprintln!("Error: {e}");std::process::exit(2)}}

@@ -1,0 +1,2 @@
+# Optional encoder; install only if no supported encoder is already available.
+qrcode>=7.4,<9

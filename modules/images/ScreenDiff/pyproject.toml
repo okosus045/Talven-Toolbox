@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "screendiff-local"
+version = "0.1.0"
+description = "Local visual pixel comparison with heatmaps and coarse changed regions."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10.4,<14"]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+screendiff = "screendiff:main"
+
+[project.gui-scripts]
+screendiff-gui = "screendiff_gui:launch"
+
+[tool.setuptools]
+py-modules = ["screendiff", "screendiff_gui"]

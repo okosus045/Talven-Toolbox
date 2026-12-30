@@ -1,0 +1,15 @@
+[build-system]
+requires=["setuptools>=77"]
+build-backend="setuptools.build_meta"
+[project]
+name="photodatemap"
+version="1.0.0"
+description="Local photo capture-month and metadata source timeline"
+readme="README.md"
+license="MIT"
+requires-python=">=3.10"
+dependencies=["Pillow>=10"]
+[project.scripts]
+photodatemap="photodatemap:main"
+[tool.setuptools]
+py-modules=["photodatemap","photodatemap_gui"]

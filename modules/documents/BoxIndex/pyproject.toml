@@ -1,0 +1,13 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="boxindex"
+version="0.1.0"
+description="Local household inventory"
+requires-python=">=3.10"
+license={text="MIT"}
+[project.scripts]
+boxindex="boxindex.__main__:main"
+[tool.setuptools.packages.find]
+include=["boxindex*"]

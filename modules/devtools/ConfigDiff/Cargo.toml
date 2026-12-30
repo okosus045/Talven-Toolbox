@@ -1,0 +1,19 @@
+[package]
+name = "configdiff"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+[features]
+default = ["gui"]
+gui = ["dep:eframe","dep:rfd"]
+[dependencies]
+regex = "1"
+serde_json = "1"
+clap = {version="4",features=["derive"]}
+eframe = {version="0.31",optional=true,default-features=false,features=["glow","default_fonts","x11"]}
+rfd = {version="0.15",optional=true}
+toml="0.8"
+serde={version="1",features=["derive"]}
+num-bigint="0.4"
+[target.'cfg(unix)'.dependencies]
+libc="0.2"

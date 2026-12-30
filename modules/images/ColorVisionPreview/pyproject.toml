@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colorvisionpreview-local"
+version = "0.1.0"
+description = "Local approximate color-vision simulation for design review; not a medical test."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10.4,<14"]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+fast = ["numpy>=1.26"]
+
+[project.scripts]
+colorvisionpreview = "colorvisionpreview:main"
+
+[project.gui-scripts]
+colorvisionpreview-gui = "colorvisionpreview_gui:launch"
+
+[tool.setuptools]
+py-modules = ["colorvisionpreview", "colorvisionpreview_gui"]

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "powerleak-local"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Local read-only laptop battery and sleep diagnostics"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = ["psutil>=6.0,<8"]
+
+[project.scripts]
+powerleak = "powerleak.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["powerleak*"]

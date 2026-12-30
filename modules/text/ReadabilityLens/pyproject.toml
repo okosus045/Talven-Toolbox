@@ -1,0 +1,14 @@
+[build-system]
+requires=["setuptools>=77"]
+build-backend="setuptools.build_meta"
+[project]
+name="readabilitylens"
+version="1.0.0"
+description="Local heuristic text-length and repeated phrase inspection"
+readme="README.md"
+license="MIT"
+requires-python=">=3.10"
+[project.scripts]
+readabilitylens="readabilitylens:main"
+[tool.setuptools]
+py-modules=["readabilitylens","readabilitylens_gui"]
